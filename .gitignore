@@ -1,0 +1,23 @@
+# Environment and credentials
+.env
+.venv/
+.airflow-venv/
+
+# Airflow runtime
+airflow_home/
+
+# Generated data
+data/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE files
+.vscode/
+.idea/

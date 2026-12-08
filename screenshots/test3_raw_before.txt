@@ -1,0 +1,3 @@
+8e98b9804eefd80851a5b945c227c34c6f01bbc08e77af73e706e92ff9bd7a2b  data/raw/batch_date=2026-12-08/customers.csv
+6e0acc00922ddf468b74e5eb74c3d7153392358f9717ca02c143a43862d3663f  data/raw/batch_date=2026-12-08/orders.csv
+05b41ac8fa373f804572291180077fb4d7d1777d4cc4f524b2845e3f00217bd7  data/raw/batch_date=2026-12-08/products.csv

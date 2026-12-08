@@ -1,0 +1,186 @@
+2026-12-08 13:35:09 | Starting PySpark transformation
+2026-12-08 13:35:09 | Batch date: 2099-01-01
+2026-12-08 13:35:09 | Hold seconds: 0
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/08 13:35:12 INFO SparkContext: Running Spark version 4.0.1
+26/12/08 13:35:12 INFO SparkContext: OS info Linux, 7.0.0-44-generic, amd64
+26/12/08 13:35:12 INFO SparkContext: Java version 17.0.21.1
+26/12/08 13:35:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 13:35:13 INFO ResourceUtils: ==============================================================
+26/12/08 13:35:13 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 13:35:13 INFO ResourceUtils: ==============================================================
+26/12/08 13:35:13 INFO SparkContext: Submitted application: RetailDataPipeline
+26/12/08 13:35:13 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 13:35:13 INFO ResourceProfile: Limiting resource is cpu
+26/12/08 13:35:13 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 13:35:13 INFO SecurityManager: Changing view acls to: jatin-sharma
+26/12/08 13:35:13 INFO SecurityManager: Changing modify acls to: jatin-sharma
+26/12/08 13:35:13 INFO SecurityManager: Changing view acls groups to: jatin-sharma
+26/12/08 13:35:13 INFO SecurityManager: Changing modify acls groups to: jatin-sharma
+26/12/08 13:35:13 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jatin-sharma groups with view permissions: EMPTY; users with modify permissions: jatin-sharma; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/08 13:35:13 INFO Utils: Successfully started service 'sparkDriver' on port 44315.
+26/12/08 13:35:13 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 13:35:13 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 13:35:13 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 13:35:13 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 13:35:13 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 13:35:13 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d4e48e3e-2a38-48df-a649-ab9a015e20a4
+26/12/08 13:35:13 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 13:35:13 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+26/12/08 13:35:14 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 13:35:14 INFO SecurityManager: Changing view acls to: jatin-sharma
+26/12/08 13:35:14 INFO SecurityManager: Changing modify acls to: jatin-sharma
+26/12/08 13:35:14 INFO SecurityManager: Changing view acls groups to: jatin-sharma
+26/12/08 13:35:14 INFO SecurityManager: Changing modify acls groups to: jatin-sharma
+26/12/08 13:35:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jatin-sharma groups with view permissions: EMPTY; users with modify permissions: jatin-sharma; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/08 13:35:14 INFO Executor: Starting executor ID driver on host localhost
+26/12/08 13:35:14 INFO Executor: OS info Linux, 7.0.0-44-generic, amd64
+26/12/08 13:35:14 INFO Executor: Java version 17.0.21.1
+26/12/08 13:35:14 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/08 13:35:14 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@18d802d6 for default.
+26/12/08 13:35:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36335.
+26/12/08 13:35:14 INFO NettyBlockTransferService: Server created on localhost:36335
+26/12/08 13:35:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 13:35:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 36335, None)
+26/12/08 13:35:14 INFO BlockManagerMasterEndpoint: Registering block manager localhost:36335 with 434.4 MiB RAM, BlockManagerId(driver, localhost, 36335, None)
+26/12/08 13:35:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 36335, None)
+26/12/08 13:35:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 36335, None)
+2026-12-08 13:35:17,183 | INFO | SparkSession started
+26/12/08 13:35:17 WARN FileStreamSink: Assume no metadata directory. Error while looking for metadata directory in the path: /home/jatin-sharma/scheduled-data-pipeline/data/raw/batch_date=2099-01-01/customers.csv.
+java.io.FileNotFoundException: File /home/jatin-sharma/scheduled-data-pipeline/data/raw/batch_date=2099-01-01/customers.csv does not exist
+	at org.apache.hadoop.fs.RawLocalFileSystem.deprecatedGetFileStatus(RawLocalFileSystem.java:917)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileLinkStatusInternal(RawLocalFileSystem.java:1238)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileStatus(RawLocalFileSystem.java:907)
+	at org.apache.hadoop.fs.FilterFileSystem.getFileStatus(FilterFileSystem.java:462)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink$.hasMetadata(FileStreamSink.scala:56)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:381)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.org$apache$spark$sql$catalyst$analysis$ResolveDataSource$$loadV1BatchSource(ResolveDataSource.scala:143)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.$anonfun$applyOrElse$2(ResolveDataSource.scala:61)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:61)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:45)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$3(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$1(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning(AnalysisHelper.scala:135)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning$(AnalysisHelper.scala:131)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUpWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp(AnalysisHelper.scala:112)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp$(AnalysisHelper.scala:111)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUp(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:45)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:43)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:242)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:239)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:231)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:231)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:340)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:336)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:234)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:336)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:299)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:201)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:201)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:190)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:76)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:111)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:71)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:330)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:110)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:278)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:278)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:277)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:110)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:121)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:80)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$1(Dataset.scala:115)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:113)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:109)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:58)
+	at org.apache.spark.sql.DataFrameReader.csv(DataFrameReader.scala:392)
+	at org.apache.spark.sql.classic.DataFrameReader.csv(DataFrameReader.scala:259)
+	at org.apache.spark.sql.classic.DataFrameReader.csv(DataFrameReader.scala:58)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-12-08 13:35:18,040 | ERROR | Transformation failed
+Traceback (most recent call last):
+  File "/home/jatin-sharma/scheduled-data-pipeline/jobs/transform.py", line 156, in main
+    customers, products, orders = read_data(
+                                  ~~~~~~~~~^
+        spark, args.batch_date
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jatin-sharma/scheduled-data-pipeline/jobs/transform.py", line 34, in read_data
+    customers = spark.read.csv(
+        str(raw_dir / "customers.csv"),
+    ...<8 lines>...
+        mode="FAILFAST"
+    )
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 838, in csv
+    return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 288, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/jatin-sharma/scheduled-data-pipeline/data/raw/batch_date=2099-01-01/customers.csv. SQLSTATE: 42K03
+2026-12-08 13:35:18,140 | INFO | SparkSession stopped
+Traceback (most recent call last):
+  File "/home/jatin-sharma/scheduled-data-pipeline/jobs/transform.py", line 194, in <module>
+    main()
+    ~~~~^^
+  File "/home/jatin-sharma/scheduled-data-pipeline/jobs/transform.py", line 156, in main
+    customers, products, orders = read_data(
+                                  ~~~~~~~~~^
+        spark, args.batch_date
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/jatin-sharma/scheduled-data-pipeline/jobs/transform.py", line 34, in read_data
+    customers = spark.read.csv(
+        str(raw_dir / "customers.csv"),
+    ...<8 lines>...
+        mode="FAILFAST"
+    )
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 838, in csv
+    return self._df(self._jreader.csv(self._spark._sc._jvm.PythonUtils.toSeq(path)))
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/home/jatin-sharma/scheduled-data-pipeline/.venv/lib/python3.14/site-packages/pyspark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 288, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/jatin-sharma/scheduled-data-pipeline/data/raw/batch_date=2099-01-01/customers.csv. SQLSTATE: 42K03
+2026-12-08 13:35:18,143 | INFO | Closing down clientserver connection
+2026-12-08 13:35:18 | ERROR: Transformation failed with exit code 1
+Exit code: 1

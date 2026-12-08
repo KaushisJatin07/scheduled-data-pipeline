@@ -1,0 +1,41 @@
+TASK A2 - PROCESS TRACING
+
+Observed Linux Process Hierarchy
+
+bash (269111)
+  └── airflow (270314)
+      └── airflow (270328)
+          └── airflow worker (270382)
+              └── airflow worker (274187)
+                  └── bash (274188)
+                      └── java (274194)
+                          └── python (274257)
+
+PROCESS DESCRIPTION
+
+1. Bash: Terminal shell launching Airflow.
+2. Airflow: Parent and child orchestration processes.
+3. Airflow worker: Executes the assigned task.
+4. Bash: Executes the transformation shell command.
+5. Java: Spark JVM launched through spark-submit.
+6. Python: Executes the PySpark application.
+
+JAVA-PYTHON COMMUNICATION
+
+PySpark communicates with the Spark JVM using
+Py4J through a local socket connection.
+
+Spark performs DataFrame operations inside the JVM.
+Python defines the transformation logic.
+
+Spark runs in local[2] mode, allowing two local
+task execution threads.
+
+The optional hold argument keeps the application
+alive for process tracing before SparkSession stops.
+
+NOTE:
+PIDs belong to the captured execution.
+Curly braces in pstree represent threads.
+Exact internal roles of Airflow parent processes
+were not independently verified.
