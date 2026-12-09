@@ -7,6 +7,8 @@ from datetime import date
 import psycopg2
 from psycopg2 import sql
 from dotenv import load_dotenv
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -35,6 +37,7 @@ def get_connection():
 
 
 def import_table(table_name, batch_date):
+
     output_dir = (
         BASE_DIR / "data" / "raw"
         / f"batch_date={batch_date}"
@@ -42,8 +45,8 @@ def import_table(table_name, batch_date):
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    output_file = output_dir / f"{table_name}.csv"
-    temp_file = output_dir / f"{table_name}.csv.tmp"
+    output_file = output_dir / f"{table_name}.parquet"
+    temp_file = output_dir / f"{table_name}.parquet.tmp"
 
     conn = None
 
@@ -51,37 +54,47 @@ def import_table(table_name, batch_date):
         conn = get_connection()
 
         with conn.cursor() as cur:
-            query = sql.SQL("""
-                COPY (
-                    SELECT * FROM {}
-                    ORDER BY {}
-                )
-                TO STDOUT WITH CSV HEADER
-            """).format(
+
+            query = sql.SQL(
+                "SELECT * FROM {} ORDER BY {}"
+            ).format(
                 sql.Identifier(table_name),
                 sql.Identifier(TABLES[table_name])
             )
 
-            with temp_file.open(
-                "w", encoding="utf-8", newline=""
-            ) as file:
-                cur.copy_expert(
-                    query.as_string(conn), file
-                )
+            cur.execute(query)
+
+            columns = [
+                desc[0] for desc in cur.description
+            ]
+
+            rows = cur.fetchall()
+
+            records = [
+                dict(zip(columns, row))
+                for row in rows
+            ]
+
+            arrow_table = pa.Table.from_pylist(records)
+
+            pq.write_table(
+                arrow_table,
+                str(temp_file),
+                compression="snappy"
+            )
 
         temp_file.replace(output_file)
 
         logging.info(
-            "Imported %s into %s",
+            "Imported %s: %d rows into %s",
             table_name,
+            len(rows),
             output_file
         )
 
     except Exception:
         temp_file.unlink(missing_ok=True)
-        logging.exception(
-            "Import failed for %s", table_name
-        )
+        logging.exception("Import failed for %s", table_name)
         raise
 
     finally:
@@ -90,6 +103,7 @@ def import_table(table_name, batch_date):
 
 
 def main():
+
     parser = argparse.ArgumentParser()
 
     parser.add_argument(

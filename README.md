@@ -22,7 +22,8 @@ Apache Airflow orchestrates the complete workflow.
 | Docker | Docker Desktop |
 | Airflow Executor | LocalExecutor |
 | Spark Master | local[2] |
-| Output Format | Snappy-compressed Parquet |
+| PyArrow | 26.0.1 |
+| Raw and Output Format | Snappy-compressed Parquet |
 
 ## 3. Architecture
 
@@ -35,7 +36,7 @@ flowchart TD
     DB[(PostgreSQL)] --> C
     DB --> D
     DB --> E
-    C --> F[Raw CSV Files]
+    C --> F[Raw Parquet Files]
     D --> F
     E --> F
     F --> G[BashOperator]
@@ -202,7 +203,7 @@ chmod +x scripts/run_transform.sh
 bash scripts/run_transform.sh "$BATCH_DATE"
 ```
 
-Raw files are stored under:
+Raw Parquet files are stored under:
 
 ```text
 data/raw/batch_date=YYYY-MM-DD/
@@ -267,8 +268,9 @@ airflow dags trigger retail_data_pipeline
 
 ## 12. Transformation Logic
 
-PySpark reads the extracted CSV files using explicit
-schemas.
+PostgreSQL records are extracted using psycopg2 and
+converted into Snappy-compressed Parquet using PyArrow.
+PySpark reads the raw Parquet files using their stored schema.
 
 The transformation:
 
@@ -280,7 +282,7 @@ The transformation:
 6. Writes the result in Parquet format.
 
 The transformation does not connect directly to PostgreSQL.
-It reads the previously extracted local CSV files.
+It reads the previously extracted local Parquet files.
 
 ## 13. Process Tracing
 
@@ -342,12 +344,21 @@ verified.
 | Total quantity | 55038 |
 | Total revenue | 1388735334.97 |
 
-The logical SHA256 checksum before and after
-the same-date rerun was:
+### Parquet Migration Validation
 
-a1b2214eccbb592f07f56a6eaa69b811f0f82ee788de45c170e1af6821a8a6db
+Validated on 9 December 2026:
 
-The raw CSV checksums also remained unchanged.
+- Raw Parquet extraction: PASS.
+- Manual PySpark transformation: PASS.
+- Manual Airflow DAG execution: PASS (13.344 seconds).
+- Final aggregate verification: PASS.
+- Raw Parquet SHA256 comparison: PASS.
+- Processed logical record comparison: PASS.
+
+Evidence: screenshots/parquet_idempotency_test.txt
+
+The earlier scheduled execution, retry and failure tests
+were performed before the Parquet migration.
 
 ### Failure Handling
 
@@ -382,6 +393,8 @@ in the screenshots directory.
   Parquet files.
 - Separate table imports do not guarantee a shared
   transactional snapshot during concurrent source updates.
+- Extraction uses fetchall and inferred Arrow schemas.
+  Large datasets and empty tables require additional handling.
 - Scheduled runs require the Airflow services to be active.
 - Airflow standalone is intended for development and testing.
 

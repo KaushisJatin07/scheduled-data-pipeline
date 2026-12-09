@@ -4,3 +4,4 @@ py4j==0.10.9.9
 pyspark==4.0.1
 python-dotenv==1.2.4
 uv==0.13.13
+pyarrow==26.0.1

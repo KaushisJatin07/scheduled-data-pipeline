@@ -31,47 +31,19 @@ def read_data(spark, batch_date):
         / f"batch_date={batch_date}"
     )
 
-    customers = spark.read.csv(
-        str(raw_dir / "customers.csv"),
-        header=True,
-        schema="""
-            customer_id INT,
-            name STRING,
-            email STRING,
-            city STRING,
-            created_at STRING
-        """,
-        mode="FAILFAST"
+    customers = spark.read.parquet(
+        str(raw_dir / "customers.parquet")
     )
 
-    products = spark.read.csv(
-        str(raw_dir / "products.csv"),
-        header=True,
-        schema="""
-            product_id INT,
-            product_name STRING,
-            category STRING,
-            price DECIMAL(10,2),
-            created_at STRING
-        """,
-        mode="FAILFAST"
+    products = spark.read.parquet(
+        str(raw_dir / "products.parquet")
     )
 
-    orders = spark.read.csv(
-        str(raw_dir / "orders.csv"),
-        header=True,
-        schema="""
-            order_id INT,
-            customer_id INT,
-            product_id INT,
-            quantity INT,
-            unit_price DECIMAL(10,2),
-            order_date STRING
-        """,
-        mode="FAILFAST"
+    orders = spark.read.parquet(
+        str(raw_dir / "orders.parquet")
     )
 
-    logging.info("Source data loaded")
+    logging.info("Source Parquet data loaded")
 
     return customers, products, orders
 
